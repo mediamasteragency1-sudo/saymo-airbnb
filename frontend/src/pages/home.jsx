@@ -2,344 +2,323 @@ import { useEffect, useState } from "react";
 import api from "../services/api";
 import Navbar from "../components/navbar";
 import PropertyCard from "../components/propertycard";
+import Footer from "../components/Footer";
 
 function Home() {
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
-
   const [city, setCity] = useState("");
   const [country, setCountry] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
 
   const fetchProperties = async (filters = {}) => {
+    setLoading(true);
     try {
-      setLoading(true);
-
       const params = {};
       if (filters.city) params.city = filters.city;
       if (filters.country) params.country = filters.country;
       if (filters.maxPrice) params.max_price = filters.maxPrice;
-
       const res = await api.get("properties/", { params });
       setProperties(res.data);
     } catch (err) {
-      console.error("Erreur chargement logements :", err);
+      console.error(err);
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => {
-    fetchProperties();
-  }, []);
+  useEffect(() => { fetchProperties(); }, []);
 
-  const handleSearch = () => {
+  const handleSearch = (e) => {
+    e.preventDefault();
     fetchProperties({ city, country, maxPrice });
   };
 
   return (
-    <div
-      style={{
-        backgroundColor: "#f7f7f5",
-        minHeight: "100vh",
-        color: "#111",
-      }}
-    >
+    <div style={{ backgroundColor: "var(--cream)", minHeight: "100vh" }}>
       <Navbar />
 
-      <main style={{ width: "100%", padding: "24px 40px 60px", boxSizing: "border-box" }}>
-        <section
-          style={{
-            position: "relative",
-            borderRadius: "36px",
-            overflow: "hidden",
-            minHeight: "620px",
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=80')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            display: "flex",
-            alignItems: "flex-start",
-            padding: "48px",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: "420px",
-              color: "#fff",
-              zIndex: 2,
-            }}
-          >
-            <h1
-              style={{
-                fontSize: "58px",
-                lineHeight: 1.05,
-                margin: 0,
-                fontWeight: "700",
-                letterSpacing: "-2px",
-              }}
-            >
-              Discover Your Perfect Property Today
+      <main style={{ padding: "0 40px 80px", width: "100%", boxSizing: "border-box" }}>
+
+        {/* ── Hero ── */}
+        <section style={{
+          position: "relative",
+          borderRadius: "var(--radius-xl)",
+          overflow: "hidden",
+          minHeight: "640px",
+          backgroundImage: "url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=85')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          display: "flex",
+          alignItems: "flex-start",
+          padding: "52px 56px",
+          marginTop: "24px",
+        }}>
+          {/* Overlay */}
+          <div style={{
+            position: "absolute", inset: 0,
+            background: "linear-gradient(135deg, rgba(26,24,20,0.52) 0%, rgba(26,24,20,0.12) 60%, rgba(26,24,20,0.06) 100%)",
+          }} />
+
+          {/* Text */}
+          <div style={{ maxWidth: "520px", color: "#fff", position: "relative", zIndex: 2, marginTop: "20px" }}>
+            <div style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              backgroundColor: "rgba(201,169,110,0.20)",
+              border: "1px solid rgba(201,169,110,0.40)",
+              borderRadius: "20px",
+              padding: "6px 16px",
+              marginBottom: "24px",
+            }}>
+              <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "var(--gold)", display: "inline-block" }} />
+              <span style={{ fontSize: "13px", fontWeight: "600", color: "var(--gold-light)", letterSpacing: "0.4px" }}>Premium Properties</span>
+            </div>
+
+            <h1 style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "62px",
+              fontWeight: "600",
+              lineHeight: 1.05,
+              letterSpacing: "-1.5px",
+              margin: "0 0 20px",
+              color: "white",
+            }}>
+              Find where<br />
+              <em style={{ fontStyle: "italic", color: "var(--gold-light)" }}>you belong.</em>
             </h1>
 
-            <p
-              style={{
-                marginTop: "20px",
-                fontSize: "20px",
-                lineHeight: 1.5,
-                color: "rgba(255,255,255,0.92)",
-              }}
-            >
-              Real estate properties for sale and rent with a premium modern experience.
+            <p style={{ fontSize: "18px", lineHeight: 1.65, color: "rgba(255,255,255,0.82)", marginBottom: "0" }}>
+              Handpicked homes for unforgettable stays — from tranquil riads to beachfront villas.
             </p>
           </div>
 
-          <div
+          {/* Search bar */}
+          <form
+            onSubmit={handleSearch}
             style={{
               position: "absolute",
-              inset: 0,
-              background:
-                "linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.08) 50%, rgba(0,0,0,0.06) 100%)",
-            }}
-          />
-
-          <div
-            style={{
-              position: "absolute",
+              bottom: "36px",
               left: "50%",
-              bottom: "34px",
               transform: "translateX(-50%)",
-              width: "calc(100% - 64px)",
+              width: "calc(100% - 80px)",
               maxWidth: "1100px",
-              backgroundColor: "#fff",
-              borderRadius: "28px",
-              padding: "20px",
+              backgroundColor: "var(--white)",
+              borderRadius: "var(--radius-xl)",
+              padding: "18px 18px 18px 24px",
               zIndex: 3,
-              boxShadow: "0 20px 40px rgba(0,0,0,0.10)",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                gap: "14px",
-                alignItems: "stretch",
-                flexWrap: "wrap",
-              }}
-            >
-              <div style={fieldWrap}>
-                <span style={labelStyle}>Location</span>
-                <input
-                  type="text"
-                  placeholder="New York City"
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  style={inputStyle}
-                />
-              </div>
-
-              <div style={fieldWrap}>
-                <span style={labelStyle}>Country</span>
-                <input
-                  type="text"
-                  placeholder="Morocco"
-                  value={country}
-                  onChange={(e) => setCountry(e.target.value)}
-                  style={inputStyle}
-                />
-              </div>
-
-              <div style={fieldWrap}>
-                <span style={labelStyle}>Price Range</span>
-                <input
-                  type="number"
-                  placeholder="500"
-                  value={maxPrice}
-                  onChange={(e) => setMaxPrice(e.target.value)}
-                  style={inputStyle}
-                />
-              </div>
-
-              <button onClick={handleSearch} style={searchButtonStyle}>
-                Search
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section
-          style={{
-            marginTop: "18px",
-            display: "grid",
-            gridTemplateColumns: "1.1fr 1.2fr 1fr",
-            gap: "18px",
-          }}
-        >
-          <div style={statCardLight}>
-            <h3 style={bigStatStyle}>10 M+</h3>
-            <p style={statTextStyle}>Happy customers</p>
-          </div>
-
-          <div
-            style={{
-              ...statCardImage,
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80')",
-            }}
-          >
-            <div style={overlayLight} />
-            <div style={{ position: "relative", zIndex: 2 }}>
-              <h3 style={{ ...bigStatStyle, color: "#fff" }}>12 k+</h3>
-              <p style={{ ...statTextStyle, color: "rgba(255,255,255,0.9)" }}>
-                Elegant properties
-              </p>
-            </div>
-          </div>
-
-          <div style={statCardDark}>
-            <h3 style={{ ...bigStatStyle, color: "#fff" }}>8+</h3>
-            <p style={{ ...statTextStyle, color: "rgba(255,255,255,0.86)" }}>
-              Years of service
-            </p>
-          </div>
-        </section>
-
-        <section id="properties" style={{ marginTop: "56px" }}>
-          <div
-            style={{
+              boxShadow: "0 24px 60px rgba(26,24,20,0.18)",
               display: "flex",
-              justifyContent: "space-between",
-              alignItems: "end",
-              gap: "20px",
-              marginBottom: "24px",
-              flexWrap: "wrap",
+              gap: "0",
+              alignItems: "stretch",
             }}
           >
+            <SearchField
+              label="City"
+              value={city}
+              onChange={setCity}
+              placeholder="Marrakech, Casablanca…"
+              borderRight
+            />
+            <SearchField
+              label="Country"
+              value={country}
+              onChange={setCountry}
+              placeholder="Morocco, France…"
+              borderRight
+            />
+            <SearchField
+              label="Max price / night"
+              value={maxPrice}
+              onChange={setMaxPrice}
+              placeholder="1 000 MAD"
+              type="number"
+            />
+            <button type="submit" style={{
+              minWidth: "160px",
+              border: "none",
+              backgroundColor: "var(--charcoal)",
+              color: "var(--cream)",
+              borderRadius: "var(--radius-lg)",
+              fontSize: "15px",
+              fontWeight: "700",
+              cursor: "pointer",
+              padding: "0 28px",
+              fontFamily: "var(--font-body)",
+              letterSpacing: "0.3px",
+              marginLeft: "12px",
+              transition: "opacity 0.2s",
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+              justifyContent: "center",
+            }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+              </svg>
+              Search
+            </button>
+          </form>
+        </section>
+
+        {/* ── Stats ── */}
+        <section style={{
+          display: "grid",
+          gridTemplateColumns: "1fr 1.4fr 1fr",
+          gap: "16px",
+          marginTop: "16px",
+        }}>
+          <StatCard
+            value="10 M+"
+            label="Happy guests"
+            style={{ backgroundColor: "var(--cream-dark)", border: "1px solid var(--border)" }}
+          />
+          <StatCard
+            value="12 k+"
+            label="Curated properties"
+            image="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80"
+            dark
+          />
+          <StatCard
+            value="8+"
+            label="Years of excellence"
+            style={{ backgroundColor: "var(--charcoal)" }}
+            valueDark
+            labelDark
+          />
+        </section>
+
+        {/* ── Properties ── */}
+        <section id="properties" style={{ marginTop: "72px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "32px", flexWrap: "wrap", gap: "16px" }}>
             <div>
-              <h2
-                style={{
-                  margin: 0,
-                  fontSize: "42px",
-                  letterSpacing: "-1px",
-                }}
-              >
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "44px", fontWeight: "600", letterSpacing: "-1px", marginBottom: "10px" }}>
                 Featured Properties
               </h2>
-              <p style={{ marginTop: "10px", color: "#666", fontSize: "16px" }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "16px" }}>
                 Premium homes selected for modern living and unforgettable stays.
               </p>
+            </div>
+            <div style={{ fontSize: "14px", color: "var(--text-muted)", fontWeight: "500" }}>
+              {!loading && `${properties.length} properties found`}
             </div>
           </div>
 
           {loading ? (
-            <p>Chargement des logements...</p>
+            <PropertySkeleton />
           ) : properties.length === 0 ? (
-            <p>Aucun logement trouvé.</p>
+            <div style={{ textAlign: "center", padding: "80px 0", color: "var(--text-secondary)" }}>
+              <div style={{ fontSize: "48px", marginBottom: "16px" }}>🔍</div>
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "24px", marginBottom: "10px" }}>No properties found</h3>
+              <p>Try adjusting your search filters.</p>
+            </div>
           ) : (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-                gap: "24px",
-              }}
-            >
-              {properties.map((property) => (
-                <PropertyCard key={property.id} property={property} />
-              ))}
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+              gap: "24px",
+            }}>
+              {properties.map((p) => <PropertyCard key={p.id} property={p} />)}
             </div>
           )}
         </section>
       </main>
+
+      <Footer />
     </div>
   );
 }
 
-const fieldWrap = {
-  flex: 1,
-  minWidth: "200px",
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "center",
-  padding: "8px 16px",
-  borderRight: "1px solid #ececec",
-};
+function SearchField({ label, value, onChange, placeholder, type = "text", borderRight }) {
+  return (
+    <div style={{
+      flex: 1,
+      minWidth: "180px",
+      padding: "6px 20px",
+      borderRight: borderRight ? "1px solid var(--border)" : "none",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+    }}>
+      <span style={{ fontSize: "11px", fontWeight: "700", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.6px", marginBottom: "5px" }}>
+        {label}
+      </span>
+      <input
+        type={type}
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        style={{
+          border: "none",
+          outline: "none",
+          fontSize: "16px",
+          fontWeight: "500",
+          color: "var(--text-primary)",
+          background: "transparent",
+          fontFamily: "var(--font-body)",
+          width: "100%",
+        }}
+      />
+    </div>
+  );
+}
 
-const labelStyle = {
-  fontSize: "12px",
-  color: "#888",
-  marginBottom: "8px",
-  fontWeight: "600",
-};
+function StatCard({ value, label, image, dark, style, valueDark, labelDark }) {
+  return (
+    <div style={{
+      position: "relative",
+      borderRadius: "var(--radius-xl)",
+      overflow: "hidden",
+      minHeight: "160px",
+      padding: "32px",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      backgroundImage: image ? `url(${image})` : undefined,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      ...style,
+    }}>
+      {image && <div style={{ position: "absolute", inset: 0, background: "rgba(26,24,20,0.35)" }} />}
+      <div style={{ position: "relative", zIndex: 2 }}>
+        <div style={{
+          fontFamily: "var(--font-display)",
+          fontSize: "52px",
+          fontWeight: "700",
+          letterSpacing: "-2px",
+          color: (dark || image) ? "#fff" : valueDark ? "#fff" : "var(--text-primary)",
+          lineHeight: 1,
+          marginBottom: "8px",
+        }}>
+          {value}
+        </div>
+        <div style={{
+          fontSize: "16px",
+          color: (dark || image) ? "rgba(255,255,255,0.78)" : labelDark ? "rgba(245,240,232,0.65)" : "var(--text-secondary)",
+        }}>
+          {label}
+        </div>
+      </div>
+    </div>
+  );
+}
 
-const inputStyle = {
-  border: "none",
-  outline: "none",
-  fontSize: "20px",
-  fontWeight: "500",
-  color: "#111",
-  background: "transparent",
-};
-
-const searchButtonStyle = {
-  minWidth: "150px",
-  border: "none",
-  backgroundColor: "#111",
-  color: "#fff",
-  borderRadius: "18px",
-  fontSize: "16px",
-  fontWeight: "600",
-  cursor: "pointer",
-  padding: "0 24px",
-};
-
-const statCardLight = {
-  backgroundColor: "#efefec",
-  borderRadius: "28px",
-  padding: "28px",
-  minHeight: "150px",
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "center",
-};
-
-const statCardDark = {
-  backgroundColor: "#111",
-  borderRadius: "28px",
-  padding: "28px",
-  minHeight: "150px",
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "center",
-};
-
-const statCardImage = {
-  position: "relative",
-  borderRadius: "28px",
-  overflow: "hidden",
-  padding: "28px",
-  minHeight: "150px",
-  backgroundSize: "cover",
-  backgroundPosition: "center",
-  display: "flex",
-  alignItems: "end",
-};
-
-const overlayLight = {
-  position: "absolute",
-  inset: 0,
-  background: "rgba(0,0,0,0.18)",
-};
-
-const bigStatStyle = {
-  margin: 0,
-  fontSize: "54px",
-  fontWeight: "700",
-  letterSpacing: "-2px",
-};
-
-const statTextStyle = {
-  margin: "8px 0 0 0",
-  color: "#555",
-  fontSize: "18px",
-};
+function PropertySkeleton() {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "24px" }}>
+      {[1, 2, 3, 4, 5, 6].map((i) => (
+        <div key={i} style={{ borderRadius: "var(--radius-xl)", overflow: "hidden", backgroundColor: "var(--white)", border: "1px solid var(--border)" }}>
+          <div style={{ height: "240px", backgroundColor: "var(--cream-dark)", animation: "pulse 1.5s ease-in-out infinite" }} />
+          <div style={{ padding: "20px" }}>
+            <div style={{ height: "18px", borderRadius: "4px", backgroundColor: "var(--cream-dark)", marginBottom: "10px", width: "70%", animation: "pulse 1.5s ease-in-out infinite" }} />
+            <div style={{ height: "14px", borderRadius: "4px", backgroundColor: "var(--cream-dark)", width: "50%", animation: "pulse 1.5s ease-in-out infinite" }} />
+          </div>
+          <style>{`@keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:0.5 } }`}</style>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default Home;
